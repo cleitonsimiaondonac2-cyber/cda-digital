@@ -11,17 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('events', function (Blueprint $table) {
+        Schema::create('pages', function (Blueprint $table) {
             $table->id();
             $table->char('public_id', 26)->unique();
             $table->string('slug')->unique();
-            $table->string('title');
-            $table->text('description');
-            $table->date('date');
-            $table->string('location')->nullable();
-            $table->string('image')->nullable();
-            $table->string('type');
             $table->string('status')->default('draft');
+            $table->timestamp('published_at')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }
@@ -31,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('events');
+        Schema::dropIfExists('pages');
     }
 };

@@ -11,15 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('parceiros', function (Blueprint $table) {
+        Schema::create('presidents', function (Blueprint $table) {
             $table->id();
             $table->char('public_id', 26)->unique();
-            $table->string('slug')->unique();
-            $table->string('name');
-            $table->string('logo')->nullable();
-            $table->string('url')->nullable();
-            $table->integer('order')->default(0);
-            $table->boolean('active')->default(true);
+            $table->foreignId('member_id')->nullable()->constrained()->nullOnDelete();
+            $table->date('term_start');
+            $table->date('term_end')->nullable();
+            $table->string('position');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
@@ -29,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('parceiros');
+        Schema::dropIfExists('presidents');
     }
 };

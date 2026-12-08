@@ -11,14 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('paginas', function (Blueprint $table) {
+        Schema::create('media', function (Blueprint $table) {
             $table->id();
             $table->char('public_id', 26)->unique();
-            $table->string('slug')->unique();
-            $table->string('title');
-            $table->text('content');
-            $table->string('status')->default('draft');
-            $table->timestamp('published_at')->nullable();
+            $table->string('storage_key')->unique();
+            $table->string('filename');
+            $table->string('mime_type');
+            $table->unsignedBigInteger('size');
+            $table->json('metadata')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('paginas');
+        Schema::dropIfExists('media');
     }
 };

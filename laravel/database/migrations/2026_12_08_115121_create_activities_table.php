@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->string('title');
             $table->text('description');
-            $table->timestamp('starts_at');
-            $table->timestamp('ends_at')->nullable();
+            $table->timestampTz('starts_at');
+            $table->timestampTz('ends_at')->nullable();
             $table->string('location')->nullable();
             $table->string('image')->nullable();
             $table->string('status')->default('draft');
