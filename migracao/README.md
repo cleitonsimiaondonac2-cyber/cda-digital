@@ -27,7 +27,7 @@ só então CMS, website, membros e IA.
 | Fase | Estado | Resultado |
 |---|---|---|
 | 0 — Auditoria e preparação | **Aprovada tecnicamente** | Matriz v1.0 aprovada e congelada; falta cópia externa do bundle |
-| 1 — Arquitectura e modelação | **Aberta** | `01-arquitectura.md` em produção; documentos 02–07 pendentes |
+| 1 — Arquitectura e modelação | **Aberta** | `01-arquitectura.md` em produção; documentos `01`–`07` criados |
 | 2 — Fundação Laravel | Não iniciada | Depende da conclusão da Fase 1 |
 | 3 — Website + CMS | Não iniciada | Website oficial como módulo Laravel, sem site provisório |
 | 4 — CRM e membros | Não iniciada | — |
@@ -54,17 +54,19 @@ A versão estável em `main` não foi alterada.
 | [`00-matriz-migracao.md`](00-matriz-migracao.md) | v1.0, aprovada | Inventário de páginas, funcionalidades, APIs, dados, IA, infraestrutura, dívida técnica e critérios de validação |
 | [`01-arquitectura.md`](01-arquitectura.md) | Rascunho | Arquitectura geral, módulos, fronteiras e comunicação entre serviços |
 
-Documentos previstos para a Fase 1:
+Documentos da Fase 1:
 
 | Documento | Finalidade | Estado |
 |---|---|---|
 | `01-arquitectura.md` | Arquitectura geral, módulos e comunicação entre serviços | Rascunho |
-| `02-modelo-dados.md` | ERD, entidades, relações, integridade e índices PostgreSQL | Pendente |
-| `03-contratos-api.md` | Laravel ↔ Python: autenticação, payloads, erros, quotas e escopos | Pendente |
-| `04-seguranca-rbac.md` | Papéis, permissões, sessões, auditoria e segregação de funções | Pendente |
-| `05-armazenamento-documental.md` | Object storage, OCR, retenção, backups e restauro | Pendente |
-| `06-plano-migracao-dados.md` | Importação, checksums, ensaios, contagens e rollback | Pendente |
-| `07-testes-aceitacao.md` | Matriz de testes e critérios de aprovação por fase | Pendente |
+| `02-modelo-dados.md` | ERD, entidades, relações, integridade e índices PostgreSQL | Rascunho |
+| `03-contratos-api.md` | Laravel ↔ Python: autenticação, payloads, erros, quotas e escopos | Rascunho |
+| `04-seguranca-rbac.md` | Papéis, permissões, sessões, auditoria e segregação de funções | **Criado** |
+| `05-armazenamento-documental.md` | Object storage, OCR, retenção, backups e restauro | **Criado** |
+| `06-plano-migracao-dados.md` | Importação, checksums, ensaios, contagens e rollback | Rascunho |
+| `07-testes-aceitacao.md` | Matriz de testes e critérios de aprovação por fase | Rascunho |
+
+Documentos previstos para fases seguintes: `08`+; estado **pendente**.
 
 ## Aprovação técnica vs. institucional
 
@@ -167,8 +169,7 @@ Estado após aprovação técnica de 12/11/2026:
 2. [ ] **Copiar o bundle** `~/backups/cda-digital-a102920.bundle` para
    armazenamento externo e verificar a integridade. Bloqueado: não há
    armazenamento externo montado no ambiente actual.
-3. [x] **Abrir a Fase 1** com os sete documentos. `01-arquitectura.md` está em
-   rascunho; `02`–`07` seguem por ordem de dependência.
+3. [x] **Abrir a Fase 1** com os sete documentos. `01`–`07` estão criados.
 4. [ ] **Só depois** criar o projecto Laravel 13 e a fundação da Fase 2, com
    alojamento, domínio e âmbito institucional decididos.
 
