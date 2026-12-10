@@ -21,7 +21,10 @@ class News extends Model
         'category',
     ];
 
-    protected $casts = [
-        'published_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'published_at' => 'datetime',
+        ];
+    }
 }

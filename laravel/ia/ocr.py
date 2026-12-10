@@ -1,0 +1,1 @@
+def ocr(path): return ""

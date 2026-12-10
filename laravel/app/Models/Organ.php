@@ -14,6 +14,11 @@ class Organ extends Model
 
     protected $fillable = ['public_id', 'name', 'slug', 'type'];
 
+    protected function casts(): array
+    {
+        return [];
+    }
+
     public function terms(): HasMany
     {
         return $this->hasMany(OrganTerm::class);

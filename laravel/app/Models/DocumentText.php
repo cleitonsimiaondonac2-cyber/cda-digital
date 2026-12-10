@@ -19,6 +19,11 @@ class DocumentText extends Model
         'content',
     ];
 
+    protected function casts(): array
+    {
+        return [];
+    }
+
     public function documentFile(): BelongsTo
     {
         return $this->belongsTo(DocumentFile::class);
